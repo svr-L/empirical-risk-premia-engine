@@ -31,3 +31,8 @@ __all__ += ['analyze_dynamic_premia','constrained_rp_rolling','rp_basis','gx_thr
 from .cross_asset import managed_factor_returns
 from .equity_v013 import gx_initial_inference
 __all__ += ['managed_factor_returns','gx_initial_inference']
+from .consolidation import paired_pricing_tests,full_refit_inference,lp_fit,strict_equity_horse_race
+from .rates_affine import rolling_affine_forecasts,rates_rppca,rates_rp_pricing,matched_affine_comparison,macroanchor_forecasts
+from .macroanchor_bridge import build_transferred_signal
+__version__='0.14.0'
+__all__ += ['paired_pricing_tests','full_refit_inference','lp_fit','strict_equity_horse_race','rolling_affine_forecasts','rates_rppca','rates_rp_pricing','matched_affine_comparison','macroanchor_forecasts','build_transferred_signal']

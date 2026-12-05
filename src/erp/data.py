@@ -21,6 +21,7 @@ FRENCH_FILES = {
     "MOM": "F-F_Momentum_Factor_CSV.zip",
     "SIZE_BM_25": "25_Portfolios_5x5_CSV.zip",
     "INDUSTRY_30": "30_Industry_Portfolios_CSV.zip",
+    "INDUSTRY_49": "49_Industry_Portfolios_CSV.zip",
     "SIZE_OP_25": "25_Portfolios_ME_OP_5x5_CSV.zip",
     "SIZE_INV_25": "25_Portfolios_ME_INV_5x5_CSV.zip",
     "SIZE_MOM_25": "25_Portfolios_ME_Prior_12_2_CSV.zip",
