@@ -1,197 +1,153 @@
 # Empirical Risk Premia Engine
 
-**Cross-asset empirical asset pricing · Equity & Treasury rates · Systematic risk identification and expected-return estimation**
+**Cross-asset empirical asset pricing · Equity & Treasury rates · Risk identification, pricing and conditional premium forecasting**
 
-A modular Python research framework for estimating risk exposures and premia, discovering incremental priced risks beyond established equity factor models, and connecting conditional premia to funded factor portfolios. It combines empirical asset pricing, dynamic expected-return estimation and economic decomposition across Equity, Rates and traded cross-asset proxies. The research separates **risk attribution, mean pricing accuracy, conditional forecast skill and realized allocation performance** rather than treating them as interchangeable.
+A modular Python research framework for discovering systematic risks, estimating their prices and forecasting the returns of funded factor portfolios. The research separates realized factor attribution, pricing of expected returns, conditional forecast skill and economic value after trading costs. The eventual application is systematic allocation across risk premia, rather than a claim of established timing alpha.
 
-Release **v0.13.0** — consolidated public repository, November 2026. [Executed evidence](results/README.md) · [Methodology](docs/equity-dynamic-pricing.md) · [Rates research](docs/rates-research.md) · [Validation](docs/validation.md)
+**v0.14.0 — empirical consolidation | 5 December 2026**  
+[Detailed empirical results](results/v014/README.md) · [Model specifications](docs/consolidation-v014.md) · [Evidence and provenance](results/README.md) · [Technical validation](docs/validation-v014.md)
 
-## Selected empirical findings
+## Selected findings
 
-| Research experiment | Benchmark | Challenger | Result |
-|---|---:|---:|---:|
-| Equity pricing, rolling Fama–MacBeth | 2.069% | 1.648% (Gaussian shrinkage) | **20.3% lower mean pricing RMSE** |
-| Equity pricing, joint residual and funded Rates factors | 1.648% | 1.521% | **7.7% further reduction** |
-| Funded Rates, Fama–Bliss repricing forecasts | Unconditional forecast | 3M / 6M / 12M | **OOS R²: 7.66% / 11.38% / 13.48%** |
+| Experiment | Benchmark | Challenger | Result |
+|---|---:|---:|---|
+| Equity: rolling FMB shrinkage, 50 evaluation portfolios, 177 months | 1.956% | 1.681% | 14.1% lower mean pricing RMSE; p = 0.733 |
+| Equity: incremental funded Rates + RP12, same sample | 1.681% | 1.584% | 5.8% further reduction; p = 0.585 |
+| Equity: separate discovery / industry validation, 129 months | 7.346% | 6.600% (GX latent) | 10.2% lower mean pricing RMSE; p = 0.266 |
+| Rates: matched total excess-return forecasting | Unconditional | MacroAnchor | Pooled OOS R²: 2.33% / 2.55% / 8.40% (3/6/12M) |
+| Rates: matched 12M forecasting | Unconditional | CP / carry-only | Pooled OOS R²: 14.17% / 13.01% |
 
-Equity: 50 held-out characteristic-sorted test portfolios, 176 monthly evaluation dates (Jan 2012–Aug 2026), same sample and estimator within each comparison. Rates: executed v0.2.5, mean factor-level repricing R² on model-specific forecast dates. Results are retrospective; reductions are numerical, not claims of statistically significant forecasting or trading alpha. Full provenance and metric definitions are below.
+Equity p-values are paired 12-month block-bootstrap tests conditional on the fitted forecast paths (all three Holm-adjusted p-values = 1). The improvements are **point estimates, not statistically established superiority**. Rates results use 170/166/155 common forecast origins by horizon; no extrapolation of missing models. Both v0.14 notebooks completed in Colab, with all requested model families executed. The earlier v0.13 results remain available as [historical evidence](docs/historical-v013.md), not substituted for the updated figures.
 
 ## 1. Research architecture
 
 ```mermaid
 flowchart TD
-    E[Equity returns: FF/AQR and test portfolios] --> I[Systematic risk identification]
-    R[Treasury zero-coupon curve and cash funding] --> P[Funded Level / Slope / Curvature portfolios]
-    I --> Q[Orthogonal residual factors and constrained RP-PCA]
-    Q --> M[Risk-price estimation: FMB, GMM, three-pass]
-    P --> B[Carry / roll and curve repricing]
-    B --> H[FB / CP-style multi-horizon forecasts]
-    P --> X[Cross-asset economic decomposition]
-    Q --> X
-    A[Macro shocks and traded cross-asset proxies] --> X
-    M --> D[Dynamic estimates and Gaussian shrinkage]
-    X --> D
-    H --> V[Forecast and allocation diagnostics]
-    D --> V
+  E[Equity: FF/AQR + characteristic portfolios] --> D[Residual PCA / LP mean-penalty factors]
+  D --> M[FMB / Gaussian shrinkage / GMM / GX]
+  Y[Treasury zero curve + cash funding] --> F[Funded Level / Slope / Curvature]
+  Y --> RP[Bond-return PCA / RP-PCA]
+  F --> B[Carry/roll + curve repricing]
+  B --> C[FB / CP / state / direct forecasts]
+  Y --> A[ACM-style and affine P/Q]
+  Y --> H[Original MacroAnchor bridge]
+  F --> X[Cross-asset economic decomposition]
+  D --> X
+  M --> V[Matched pricing and forecast tests]
+  C --> V
+  A --> V
+  H --> V
+  RP --> V
+  X --> V
+  V --> W[Downstream risk-premia allocation research]
 ```
 
-| Layer | Research components |
+| Layer | Implementation |
 |---|---|
-| Equity benchmarks | CAPM, FF3, Carhart4, FF5, FF6, BAB, QMJ; factor spanning, rolling beta attribution, static and FMB pricing |
-| Incremental factor discovery | Residual covariance / circular-shift null; rolling PCA; pricing-oriented PCA; constrained risk-premium PCA with dollar and formation-beta neutrality |
-| Pricing and inference | Fama–MacBeth with HAC, linear SDF / regularized two-step GMM, Giglio–Xiu-style three-pass latent factor estimation, synchronized block bootstrap |
-| Dynamic premia | Fixed, expanding and trailing 72-month pricing; quarterly refits; Gaussian shrinkage of risk prices; direct traded-factor mean / posterior challengers |
-| Treasury rates | Fitted zero-coupon curve, funded PCA factor-mimicking portfolios, carry/roll and exact curve repricing, FB / CP-style prediction at 3/6/12 months |
-| Economic decomposition | Jarociński–Karadi policy and information shocks, FRED macro proxies, managed factors, funded Rates and ETF-based Credit/FX/Commodities/Volatility exposures |
-| Validation / application | Held-out portfolios and dates, common calendars within panels, pricing error and forecast diagnostics, Rates rotation versus unconditional/carry benchmarks with transaction-cost sensitivity |
+| Equity benchmarks | CAPM, FF3/FF5/FF6, Carhart, BAB/QMJ; rolling attribution, spanning and pricing |
+| Factor discovery | Residual covariance null, rolling PCA, Lettau–Pelger balanced-panel RP-PCA objective and preformation factor/dollar neutrality |
+| Risk-price estimation | Fama–MacBeth, Gaussian posterior shrinkage, normalized two-step HAC SDF/GMM, regularized challenger and Giglio–Xiu-style three-pass latent pricing |
+| Treasury rates | Kim–Wright fitted zero curve, funded factor-mimicking portfolios, exact aged-bond repricing, FB/CP-style 3/6/12M forecasts |
+| Affine and macro models | ACM-style three regressions, constant-risk-price Q-yield calibration, physical expected bond prices, original macro-anchored Hull–White signal |
+| Cross-asset | Funded Rates, Jarociński–Karadi shocks, FRED proxies, managed factors, Credit/FX/Commodity/Volatility ETF proxies |
+| Validation | Formation-only estimates, separate pricing / validation universes, matched dates, HAC and block bootstrap, Holm within predeclared test families, strategy costs |
 
-## 2. Equity: identification and pricing
+## 2. Equity: from pricing to robust estimation
 
-### Standard factor models and residual risks
+The original design uses 80 discovery portfolios (Size–Value, industries and Size–Momentum) and 50 evaluation portfolios (Size–Profitability and Size–Investment). The v0.14 re-run spans Jan 2012–Sep 2026 (177 monthly evaluation dates). The strict alternative estimates prices on 50 style portfolios and validates on 49 industry portfolios, using their returns only to fit historical exposures and assess subsequent pricing. Industry portfolios may share constituents with the style universe; this is not stock-level independent validation.
 
-The benchmark uses 130 US equity portfolios (25 Size–Book-to-Market, 30 Industries, 25 Size–Momentum, 25 Size–Profitability and 25 Size–Investment). The standard model comparison covers July 1963–August 2026; rolling OOS attribution begins in July 1968. FF6+QMJ explains **82.58%** of realized OOS return variation using contemporaneous factor returns and previously estimated betas. FF6 alone has lower annualized alpha RMSE (1.657% vs 1.709%). This is factor attribution, not prediction.
+![Equity pricing](results/v014/figures/equity_pricing.png)
 
-Residual discovery uses the first three portfolio families (80 portfolios), with the other two families (50 portfolios) reserved for evaluation. These portfolio groups can share constituents. Five static residual PCs explain 41.25% of training residual variance, but none produces significant incremental alpha. Rolling pricing-oriented factors use trailing 120 months and annual formation. `RP12_PC2` achieves annualized gross OOS alpha of 1.668% (HAC t = 2.436, nominal p = 0.01485) over Jan 2006–Aug 2026; the result does **not** survive Holm correction across six rolling candidates (adjusted p ≈ 0.0891), much less broader research multiplicity. New factors are not certified premia.
+Gaussian shrinkage of rolling risk prices uses the prior covariance $D$ and HAC sampling covariance $V$:
 
-The constrained RP-PCA adaptation extracts eigenvectors from the balanced-panel moment objective
+$$\widehat\lambda_{post}=D(D+V)^{-1}\widehat\lambda.$$
 
-$$ M_\gamma = R^\top R/T + \gamma\bar R\bar R^\top, \qquad \mathbf{1}^\top w=0,\quad B_{FF}^\top w=0. $$
+Mean pricing RMSE is $12\sqrt{N^{-1}\sum_i(\overline{e}_i)^2}$ for monthly errors $e_{it}=r_{it}-\widehat\mu_{i,t-1}$. This is not the RMSE of individual monthly forecasts. The original panel shows a modest improvement in monthly forecast MSE under shrinkage, with nominal positive paired intervals at 6/12/24-month block lengths. The mean pricing gains are inconclusive and the industry holdout does not replicate the shrinkage advantage.
 
-Neutrality is imposed in the feasible subspace before extraction; the realized portfolio can acquire exposures after formation. Pricing-oriented methods and three-pass inference are research adaptations of Lettau–Pelger and Giglio–Xiu, not full replications of their published asymptotic inference.
+![Equity pricing uncertainty](results/v014/figures/equity_bootstrap.png)
 
-### Dynamic risk prices and shrinkage
+The 49-industry horse race favors centered latent GX on mean pricing RMSE (6.600% vs historical mean 6.852%, FF shrinkage 7.346%), without significant superiority over the latter. Formation-only GX inference through 2005 identifies positive nominal risk prices for MKT, HML, CMA, MOM and BAB with eight latent factors; these are not out-of-sample traded premium forecasts. Direct historical factor means and their shrinkage variants remain strong forecast baselines. [Industry comparison, formation inference, direct forecasts and full tables](results/v014/README.md#equity).
 
-Estimate factor betas and mean risk prices from formation-only data; compare fixed, expanding and rolling 72-calendar-month windows with quarterly refits. For the FMB risk-price vector, a zero-centered Gaussian prior with covariance $D$ and HAC sampling covariance $V$ gives
+## 3. Treasury rates: funded factors and conditional premia
 
-$$ \widehat\lambda_{post}=D(D+V)^{-1}\widehat\lambda. $$
+Yield-change PCA extracts Level/Slope/Curvature directions. Funded factor-mimicking portfolios convert these shocks into excess returns with explicit carry/roll and exact curve-repricing components. Forecast targets are future total simple excess returns. The new affine models separate physical and risk-neutral state dynamics; the original MacroAnchor signal is transferred to the common zero-coupon curve without replacing the original research model or its archived dataset.
 
-![Dynamic equity pricing](results/figures/equity_dynamic_pricing.png)
+![Matched Rates forecasts](results/v014/figures/rates_matched_forecasts.png)
 
-| Estimator (FF/AQR) | Fixed | Expanding | Rolling 72M |
-|---|---:|---:|---:|
-| Fama–MacBeth | 9.585% | 4.502% | 2.069% |
-| FMB + shrinkage | 7.167% | 3.632% | **1.648%** |
-| Two-step GMM | 9.026% | 4.378% | 2.260% |
-| Historical asset mean | 9.659% | 4.491% | 1.879% |
+Pooled R² weights losses implicitly by factor scale; the mean of individual factor R² gives a different ranking. At 12M, MacroAnchor delivers 6.66%, 37.51% and 37.18% individual R² on Level, Slope and Curvature, while CP is relatively effective on Level and FB on Slope. MacroAnchor's pooled 8.40% remains below carry-only and CP. The ACM-style and constant-risk-price affine challengers perform poorly on pooled forecasting; their calibration diagnostics are retained rather than dropping failed models.
 
-**Metric.** Let $e_{it}=r_{it}-\hat\mu_{i,t-1}$ be monthly OOS forecast errors. The annualized cross-sectional RMSE of mean errors is
+![Factor-specific Rates forecasting](results/v014/figures/rates_factor_forecasts_12m.png)
 
-$$ 12\sqrt{\frac{1}{N}\sum_{i=1}^N\left(\frac{1}{T}\sum_{t=1}^T e_{it}\right)^2}. $$
+Bond-return PCA and RP-PCA are trained using trailing 120 months and gross-normalized funded exposures. Return PCA with shrinkage reduces mean pricing RMSE numerically from 2.897% to 2.535%; the RP-PCA counterpart is 2.596%. RP-PCA PC2 has a nominal incremental alpha of 14.8 bp/year (HAC t = 2.44), but Holm p = 0.0892 across six candidates. A new priced risk is not established.
 
-This differs from the RMSE of individual monthly forecasts. Rolling FMB versus shrinkage monthly forecast RMSE is 5.679% versus 5.659%, respectively. The material improvement is in average pricing, not proven monthly timing skill. The executed notebook shows point scores; exported bootstrap and direct factor-score files were not supplied and significance is not established here.
+The v0.9 common-sample rotation grid, now executed, does not demonstrate a robust trading advantage at the 5 bp cost assumption. The affine and MacroAnchor challengers are not yet included in rotation. [Complete Rates forecast, calibration, factor discovery and rotation results](results/v014/README.md#rates).
 
-### Cross-asset integration
+## 4. Run and reproduce
 
-![Cross-asset pricing](results/figures/equity_cross_asset_pricing.png)
-
-On the same 176-date funded-Rates panel with rolling FMB shrinkage, adding RP12 alone gives 1.701% RMSE, funded Rates alone 1.604%, and both together 1.521% (FF/AQR benchmark 1.648%). The 7.7% improvement is **joint**, not attributable solely to Rates. The shorter ETF panel has weaker evidence: a simple historical asset mean can outperform richer models. Each panel uses its own common calendar; compare only within panels.
-
-The economic layer estimates exposures of traditional and residual factors to macro and cross-asset risks. Contemporaneous mapping is distinct from lagged predictive regressions and prices of risk. ETF proxies are adjusted-price returns: HYG–IEF (not duration-neutral credit), UUP less cash, DBC less cash and VIXY less cash (volatility-futures exposure, not a pure variance risk premium). The funded Rates adapter is shared with the dedicated Rates research. Driver decomposition based on OLS and historical means is an accounting attribution, not an independent forecast of the total premium or causal allocation of risk prices.
-
-[Equity methodology](docs/equity-dynamic-pricing.md) · [All dynamic pricing scores](results/tables/equity_dynamic_all.csv) · [Executed v0.13 notebook](results/evidence/equity_v013_executed.ipynb)
-
-## 3. Treasury rates: funded factors and bond premia
-
-The rates adapter uses the Federal Reserve's fitted Kim–Wright zero-coupon curve (1–10Y) and FEDFUNDS cash proxy. Yield-change PCA, fitted through December 2002, gives Level/Slope/Curvature directions; funded factor-mimicking portfolios isolate their exposures. Repricing of aged zero-coupon bonds decomposes realized excess returns into funded carry/roll and curve movements. Statistical PCs are not automatically priced factors.
-
-Fama–Bliss forward spreads and a Cochrane–Piazzesi-style predictor are used to estimate conditional returns of the funded factor portfolios, separately from the macro-state model. The historical run evaluated five predictor families at 3/6/12 months with monthly rebalancing.
-
-![Rates forecast skill](results/figures/rates_forecasting.png)
-
-| Predictor | 3M OOS R² | 6M OOS R² | 12M OOS R² |
-|---|---:|---:|---:|
-| Fama–Bliss | **7.66%** | **11.38%** | **13.48%** |
-| CP-style | −2.85% | −9.11% | −8.47% |
-| Macro state | −12.05% | −36.94% | −37.45% |
-
-These are factor-averaged R² values on **repricing** targets versus the unconditional forecast, extracted from the executed Rates v0.2.5 notebook (FB: 222/216/204 dates per factor). Different model availability windows apply, so this is not a strict cross-family horse race. The v0.9 Rates extension implements matched dates, direct total-return forecasts, HAC / block bootstrap and CP conditioning diagnostics; its full real-data results are not yet included.
-
-![Rates rotation after costs](results/figures/rates_rotation.png)
-
-At the reported 5 bp cost assumption, Fama–Bliss rotation does not beat unconditional or carry-only Sharpe ratios. **Positive forecast R² is not proof of timing alpha.** The objective of the research is eventual systematic factor allocation, not a claim that the current strategy already outperforms.
-
-[Rates methodology](docs/rates-research.md) · [Forecast scores](results/tables/rates_forecast_scores.csv) · [Rotation scores](results/tables/rates_rotation_scores.csv) · [Executed Rates notebook](results/evidence/rates_v025_executed.ipynb)
-
-## 4. Run the research
-
-Python 3.10+; use a recent supported Python environment (3.11 recommended). From the repository root:
+Python 3.10+ (3.11 recommended).
 
 ```bash
 git clone https://github.com/svr-L/empirical-risk-premia-engine.git
 cd empirical-risk-premia-engine
 python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
+# Activate: source .venv/bin/activate (Linux/macOS)
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e ".[notebook,test,report]"
 python -m jupyter lab
 ```
 
-| Notebook | Purpose |
+| Entry point | Purpose |
 |---|---|
-| [`01_equity_factor_discovery_and_pricing.ipynb`](notebooks/01_equity_factor_discovery_and_pricing.ipynb) | Main v0.13 Equity, dynamic pricing, macro and cross-asset experiments |
-| [`02_rates_bond_premia.ipynb`](notebooks/02_rates_bond_premia.ipynb) | Rates legacy benchmark and v0.9 common-sample research |
-| [`03_equity_standard_benchmarks.ipynb`](notebooks/03_equity_standard_benchmarks.ipynb) | Standard FF/AQR factor model suite and snapshots |
+| [04 Equity consolidation](notebooks/04_equity_consolidation.ipynb) | v0.14 original and industry validation, inference, direct forecast diagnostics |
+| [02 Rates bond premia](notebooks/02_rates_bond_premia.ipynb) | v0.14 matched forecasting, affine, MacroAnchor and bond-return factors |
+| [01 Equity discovery](notebooks/01_equity_factor_discovery_and_pricing.ipynb) | v0.13 cross-asset, macroeconomic and dynamic experiments |
+| [03 Equity standard benchmarks](notebooks/03_equity_standard_benchmarks.ipynb) | FF/AQR benchmark suite |
 
-All three import the **same** checked-out library, rather than stale embedded copies. In Colab, open the desired notebook after cloning the repository to `/content/empirical-risk-premia-engine` (or extracting the release there) and installing the package. The notebooks' first cell resolves the repository path; for example, run a setup cell before it:
+Standalone Colab notebooks: [Equity v0.14](notebooks/portable/Equity_Consolidation_v0_14_PORTABLE.ipynb) · [Rates v0.14](notebooks/portable/Rates_Consolidation_v0_14_PORTABLE.ipynb). The checked-out notebooks import the same source; portable notebooks embed that source and reference input. The [executed notebooks](results/v014/evidence/) are preserved as evidence, not entry points.
 
-```python
-!git clone https://github.com/svr-L/empirical-risk-premia-engine.git /content/empirical-risk-premia-engine
-%pip install -q -e "/content/empirical-risk-premia-engine[notebook]"
-```
+### Inputs
 
-If the repository already exists, skip the clone. The executed notebooks under `results/evidence/` are historical snapshots, not the current entry points.
+| Provider | Required data / fallback |
+|---|---|
+| [Kenneth French library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | Factor and sorted-portfolio ZIPs, including [49 industries](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip) |
+| [AQR BAB](https://www.aqr.com/Insights/Datasets/Betting-Against-Beta-Equity-Factors-Monthly), [QMJ](https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-Factors-Monthly) | Original factor workbooks / `AQR_PATHS` |
+| [Federal Reserve curve](https://www.federalreserve.gov/data/yield-curve-tables/feds200533.csv), [FEDFUNDS](https://fred.stlouisfed.org/series/FEDFUNDS) | Kim–Wright zero curve and verified funding series; local CSV paths supported |
+| [Rates macro CSV](https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL,INDPRO,T10YIE) | CPI, industrial production, 10Y breakeven inflation; `MACRO_CSV_PATH` (original CSV/ZIP) |
+| [Equity macro CSV](https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL,INDPRO,DGS10,DGS2,BAA10Y,VIXCLS), [JK shocks](https://github.com/marekjarocinski/jkshocks_update_fed) | Optional historical v0.13 economic experiments |
+| Yahoo Finance | Optional adjusted ETF prices, local `ETF_ADJUSTED_CSV` fallback |
+| MacroAnchor | Included frozen US paper panel and original source functions; hash verified |
 
-### Data and fallbacks
+The executed Rates run used an uploaded original FRED macro ZIP after a download timeout. No synthetic observations substitute for unavailable vendor data. Revised macro history is not a real-time vintage. Provider snapshots may change; exact raw vendor archives are not included.
 
-| Source | Data | Local fallback |
-|---|---|---|
-| [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | Equity factors and sorted test portfolios | Cached original files |
-| [AQR BAB](https://www.aqr.com/Insights/Datasets/Betting-Against-Beta-Equity-Factors-Monthly) / [QMJ](https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-Factors-Monthly) | Traded equity factors | `AQR_PATHS` original workbooks |
-| [Federal Reserve Kim–Wright](https://www.federalreserve.gov/data/yield-curve-tables/feds200533.csv) / [FEDFUNDS](https://fred.stlouisfed.org/series/FEDFUNDS) | Zero-coupon curve and cash funding | `BOARD_CSV_PATH`, `FEDFUNDS_CSV_PATH` or Equity `RATES_CURVE_PATH`, `RATES_FUNDING_PATH` |
-| [FRED Equity macro CSV](https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL,INDPRO,DGS10,DGS2,BAA10Y,VIXCLS) / [Rates macro CSV](https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL,INDPRO,T10YIE) | Macro levels and observed market conditions | `FRED_LOCAL_PATH` / `MACRO_CSV_PATH` original CSV or ZIP |
-| [Jarociński–Karadi](https://github.com/marekjarocinski/jkshocks_update_fed) | High-frequency identified MP and CBI shocks | Author monthly CSV (`JK_LOCAL_PATH` in notebook configuration) |
-| Yahoo Finance via yfinance | Adjusted ETF prices | `ETF_ADJUSTED_CSV` (Date, IEF, HYG, UUP, DBC, VIXY) |
-
-Provider timeouts are handled with explicit fallbacks or skipped-panel status. No synthetic market observations are substituted. Historical providers can revise data; reproduce with the original vendor snapshots when available. Genuine CPI release surprises require actual releases and consensus forecasts known before announcements; this optional experiment is not included in empirical results.
-
-### Command-line and report reproduction
+### Rebuild reports without market downloads
 
 ```bash
-python scripts/offline_smoke.py
-python scripts/run_equity.py --model FF6_BAB_QMJ --universe POOLED_130 --as-of 2026-10-31
-python scripts/run_rates_v025.py --as-of 2026-10-31 --require-full-grid
-python scripts/build_results.py
-```
-
-The last command regenerates the checked-in summary tables and figures directly from the executed evidence, **without market downloads**. It does not rerun the estimators. See [results provenance](results/README.md) for missing raw exports and exact table sources.
-
-## 5. Repository layout and validation
-
-```text
-src/erp/       shared estimators, data adapters, Equity and Rates modules
-notebooks/     three runnable research notebooks
-scripts/       CLI entry points, offline smoke test and report generation
-results/       executed evidence, extracted summary CSVs and generated figures
-docs/          model specifications, data guidance and validation
-tests/         offline unit and regression tests
-legacy/        two historical source fixtures required by regression tests
-examples/      minimal input template
-.github/       offline regression workflow
-```
-
-```bash
+python scripts/build_results.py         # historical v0.13/v0.2.5 report
+python scripts/build_v014_results.py    # current figures and derived summary tables
 python -m pytest -q
 ```
 
-For a faster offline run, use the exclusions documented in [validation](docs/validation.md). The consolidated package passed 75 fast tests locally; the full historical Rates grid was not rerun. CI configuration is included but has not yet been executed on GitHub. No new real-market run was performed during packaging.
+The current report builder verifies hashes of 38 original exported files and both published executed notebooks; it rebuilds eight figures and five derived tables from these exports, without estimating new models. The two original complete output ZIPs are separately retained by the author; their names and SHA-256 hashes are in the [manifest](results/v014/evidence/manifest.json). Large per-asset forecast paths and raw realized-return exports are intentionally not duplicated in the public package. See [results provenance](results/v014/README.md).
 
-## 6. Research boundaries and references
+## 5. Layout and scientific boundaries
 
-- A factor explaining covariance need not earn a distinct risk premium. Discovery, pricing and expected-return forecasts are separate tests.
-- FMB/HAC and regularized GMM are diagnostic estimators; no weak-identification-robust inference, Shanken adjustment or conventional GMM J-test is claimed. Three-pass bootstrap is exploratory; historical samples have already been inspected.
-- Equity and cross-asset analyses use gross research portfolio returns; implementability, constituent overlap, costs and release-vintage data matter. Rates rotation explicitly tests a cost assumption but has not demonstrated a robust advantage. No multi-asset trading-performance claim is made.
-- Future work: complete matched Rates real-data evaluation; assess pricing-bootstrap and direct premium forecasts; improve structural Credit/FX/Commodities/Volatility definitions and conditional premium decomposition before downstream factor-rotation research.
+```text
+src/erp/         shared Python estimators and data adapters
+data/reference/ frozen MacroAnchor paper panel
+notebooks/      four source notebooks and two portable v0.14 copies
+results/v014/   executed evidence, exact exported tables, derived tables, figures
+results/        frozen historical evidence and reports
+docs/           methods, historical release record and validation
+scripts/        notebook builders, CLI runners and report builders
+tests/          offline unit / regression suite
+legacy/         two reference notebook fixtures used in tests
+.github/        CI for regression and report rebuilding
+```
 
-Selected literature: [Fama–MacBeth (1973)](https://doi.org/10.1086/260061), [Fama–Bliss (1987)](https://www.jstor.org/stable/1814539), [Cochrane–Piazzesi (2005)](https://www.aeaweb.org/articles?id=10.1257/0002828053828581), [Lettau–Pelger (2020)](https://www.nber.org/papers/w24618), [Giglio–Xiu (2021)](https://doi.org/10.1086/714090), [Jarociński–Karadi data and documentation](https://github.com/marekjarocinski/jkshocks_update_fed).
+Technical validation of the v0.14 estimators: 91 tests passed in three groups before the market runs. The public packaging audit is documented [here](docs/publication-audit-v014.md). The code is research software, not a production trading system. Latent/RP-PCA and affine methods are adaptations, not full replications of analytical weak-factor-robust inference or the official NY Fed ACM series. FMB/GMM prices of risk are not automatically expected traded factor returns. Historical holdouts overlap in underlying constituents; retrospective comparisons and multiplicity limit inference. Credit/FX/Commodities/Volatility are currently proxies, not full independent premium modules. Economic decomposition by OLS and historical driver means is attribution, not an independently estimated conditional premium. Next steps: past-only factor-specific forecast combinations, volatility-normalized evaluation, dynamic conditional premia and genuine external validation.
 
-Research and educational use. Original market datasets remain subject to their respective provider terms; this repository does not redistribute raw data files. No investment recommendation or live production-performance claim.
+## References
+
+[Fama–MacBeth (1973)](https://doi.org/10.1086/260061) · [Fama–Bliss (1987)](https://www.jstor.org/stable/1814539) · [Cochrane–Piazzesi (2005)](https://www.aeaweb.org/articles?id=10.1257/0002828053828581) · [Adrian–Crump–Moench (2013)](https://www.newyorkfed.org/research/staff_reports/sr340.html) · [Lettau–Pelger](https://www.nber.org/papers/w24618) · [Giglio–Xiu (2021)](https://doi.org/10.1086/714090) · [MacroAnchor working paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7684104).
+
+Independent research in a personal capacity. Original data remain subject to provider terms; no live performance or investment recommendation is implied.
