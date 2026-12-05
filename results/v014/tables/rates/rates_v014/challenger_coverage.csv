@@ -1,0 +1,13 @@
+horizon,model,n_origins,status
+3,ACM,272,available
+3,YIELD_Q,272,available
+3,MACROANCHOR_SIGNAL,281,available
+3,MACROANCHOR_CPI_LAG2,281,available
+6,ACM,269,available
+6,YIELD_Q,269,available
+6,MACROANCHOR_SIGNAL,280,available
+6,MACROANCHOR_CPI_LAG2,280,available
+12,ACM,263,available
+12,YIELD_Q,263,available
+12,MACROANCHOR_SIGNAL,274,available
+12,MACROANCHOR_CPI_LAG2,274,available

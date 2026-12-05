@@ -1,0 +1,12 @@
+{
+  "first_oos": "2012-01-31 00:00:00",
+  "last_oos": "2026-09-30 00:00:00",
+  "window_calendar_months": 72,
+  "step_observations": 3,
+  "min_train": 60,
+  "gx_k": 8,
+  "extra_traded": false,
+  "extra_factors": [],
+  "prior": "zero mean, SD 0.25 times monthly factor volatility; intercept SD 0.10; plug-in HAC covariance",
+  "limitations": "Retrospective OOS; overlapping assets, revised histories, no weak-identification robust inference. Bootstrap conditional on forecast paths, compressed complete-case observations. FMB/GMM/GX price estimates are not automatically traded means. Nontraded extra inputs must be known for historical estimation, not forecasts."
+}

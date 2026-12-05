@@ -1,0 +1,264 @@
+{
+  "release": "0.14.0",
+  "run_date": "2026-12-05",
+  "archives": {
+    "equity": {
+      "filename": "erp_equity_v014_results.zip",
+      "sha256": "380b13db9b7f254e5f246cbc1c442d24a393c85b87464bb5252879796857bff8",
+      "bytes": 22144443
+    },
+    "rates": {
+      "filename": "erp_rates_v014_output.zip",
+      "sha256": "611cc48d2a08e7126c5d08b10722b8f95435aac45dce0df56ca68e11302c4311",
+      "bytes": 2657311
+    }
+  },
+  "notebooks": {
+    "equity": {
+      "original_filename": "Equity_Consolidation_v0_14_PORTABLE(1).ipynb",
+      "original_sha256": "c7df0285924212070d225335d1aadfcb30670ec589ff206447098e2206539e85",
+      "published": "equity_v014_executed.ipynb",
+      "published_sha256": "06950817b70b9642b6568c359072ca242b5d54657b529c2433ae289fc0ff1f4e",
+      "removed_interactive_mime_entries": 12,
+      "executed_cells": 10
+    },
+    "rates": {
+      "original_filename": "Rates_Consolidation_v0_14_PORTABLE(1).ipynb",
+      "original_sha256": "1019787e388de05ff6952da4ec8ad2ab93439884f16a5d45386493b6d8bb0cf1",
+      "published": "rates_v014_executed.ipynb",
+      "published_sha256": "14ce8f9a56c27be4fdd93ab2e22d91077653893dbb92790d75520dd2c564dbb6",
+      "removed_interactive_mime_entries": 25,
+      "executed_cells": 17
+    }
+  },
+  "tables": [
+    {
+      "archive": "equity",
+      "member": "original_equity/scores.csv",
+      "published": "tables/equity/original_equity/scores.csv",
+      "sha256": "19ad96e375f49ea53447dfcb8c58ae34f60eb6b467031ae43ec99f9beb37ef61"
+    },
+    {
+      "archive": "equity",
+      "member": "original_equity/factor_scores.csv",
+      "published": "tables/equity/original_equity/factor_scores.csv",
+      "sha256": "50cbe0ca5fb8c793756c03af6261c74264633d84368911e0f9a4964ec7c6a4ee"
+    },
+    {
+      "archive": "equity",
+      "member": "original_equity/bootstrap.csv",
+      "published": "tables/equity/original_equity/bootstrap.csv",
+      "sha256": "4baa829ac7449d5053ee9d90a4a9a08558dbcbd838bc199fafc3ed34f801bd4a"
+    },
+    {
+      "archive": "equity",
+      "member": "original_equity/calendar.csv",
+      "published": "tables/equity/original_equity/calendar.csv",
+      "sha256": "f50302af7022d6eeb9b97f3a971df8ac15348cbd5b97e13cf8249af9c5eeb97c"
+    },
+    {
+      "archive": "equity",
+      "member": "original_equity/manifest.json",
+      "published": "tables/equity/original_equity/manifest.json",
+      "sha256": "fc266f64ed860ffe602bcac89c49437b2f64529e4ecbda13f0441da38dd66656"
+    },
+    {
+      "archive": "equity",
+      "member": "funded_rates/scores.csv",
+      "published": "tables/equity/funded_rates/scores.csv",
+      "sha256": "76e5d5706a77a30c654fd50bc595828e5894d1953d27250c314c6208a4ce137b"
+    },
+    {
+      "archive": "equity",
+      "member": "funded_rates/factor_scores.csv",
+      "published": "tables/equity/funded_rates/factor_scores.csv",
+      "sha256": "33c34076d0acdf37f3e0cb8945e8b2353b83cba3870016f5cd2fd92c994a8816"
+    },
+    {
+      "archive": "equity",
+      "member": "funded_rates/bootstrap.csv",
+      "published": "tables/equity/funded_rates/bootstrap.csv",
+      "sha256": "6e64030cf4755466c9437ed8b4babaa3d7783aff9945fe5eb6833786345bcf5c"
+    },
+    {
+      "archive": "equity",
+      "member": "funded_rates/calendar.csv",
+      "published": "tables/equity/funded_rates/calendar.csv",
+      "sha256": "f50302af7022d6eeb9b97f3a971df8ac15348cbd5b97e13cf8249af9c5eeb97c"
+    },
+    {
+      "archive": "equity",
+      "member": "funded_rates/manifest.json",
+      "published": "tables/equity/funded_rates/manifest.json",
+      "sha256": "88eea7f1bae7e6b52f13c4c56e6e622d178f2900addde1a9d9999a920510dc9c"
+    },
+    {
+      "archive": "equity",
+      "member": "original_equity_paired_tests.csv",
+      "published": "tables/equity/original_equity_paired_tests.csv",
+      "sha256": "d5d6af7cee65a594f7412c9ffa32549ec4be2164e847ddc5069de1b809fa1241"
+    },
+    {
+      "archive": "equity",
+      "member": "funded_rates_paired_tests.csv",
+      "published": "tables/equity/funded_rates_paired_tests.csv",
+      "sha256": "7f4a356c4d5adeb306ca1d7217beeede8da7a3ae5e626bb0503ff96fdd162f7d"
+    },
+    {
+      "archive": "equity",
+      "member": "funded_rates_status.txt",
+      "published": "tables/equity/funded_rates_status.txt",
+      "sha256": "4ddb3e96801a1ee2b77dc5247c0db478d5f97a93b90e7cdb09f5f51d43764b08"
+    },
+    {
+      "archive": "equity",
+      "member": "strict_holdout_scores.csv",
+      "published": "tables/equity/strict_holdout_scores.csv",
+      "sha256": "b359fca8a507f077766b4fa6c0c691f7a3247c720f303c23cdbc6bf255abcfe7"
+    },
+    {
+      "archive": "equity",
+      "member": "strict_holdout_paired_tests.csv",
+      "published": "tables/equity/strict_holdout_paired_tests.csv",
+      "sha256": "04ca281a19029c03d7bb494a65e3127473e7013d2189642a830730daa43feab1"
+    },
+    {
+      "archive": "equity",
+      "member": "strict_holdout_refits.csv",
+      "published": "tables/equity/strict_holdout_refits.csv",
+      "sha256": "d299bf313dbe605b6d7b17d7de34a0c855e5ab4b54b0f863758a028410ca6081"
+    },
+    {
+      "archive": "equity",
+      "member": "formation_full_refit_inference.csv",
+      "published": "tables/equity/formation_full_refit_inference.csv",
+      "sha256": "dd465769443fa46b532ef2dabf309d7401078cafac3c0d817fcedeb81c2fe190"
+    },
+    {
+      "archive": "equity",
+      "member": "lp_formation_objective.csv",
+      "published": "tables/equity/lp_formation_objective.csv",
+      "sha256": "9343dfb2761cc10d39d7b0afaa368bb42d2eb8d0b10e85326d55de2cbd4db758"
+    },
+    {
+      "archive": "equity",
+      "member": "industry_rp_formation.csv",
+      "published": "tables/equity/industry_rp_formation.csv",
+      "sha256": "2434ebe2cd27cb60f8589cff084fefe0a554bf8b4797da2b61c2b35659bd3f40"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v014/matched_scores.csv",
+      "published": "tables/rates/rates_v014/matched_scores.csv",
+      "sha256": "064f3c66fcade3d30f00abebdf1f5383dfced1f90a321521c7738aa7630c15bd"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v014/matched_by_factor.csv",
+      "published": "tables/rates/rates_v014/matched_by_factor.csv",
+      "sha256": "79117731048c43375a17776b076ba28205d64124626c2b8258f7480823dddb63"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v014/matched_tests_vs_FB.csv",
+      "published": "tables/rates/rates_v014/matched_tests_vs_FB.csv",
+      "sha256": "f68e3c9ee9e39cc9abcae63d204a903fb58c24bba5a249aece592e5d9f2a742a"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v014/challenger_coverage.csv",
+      "published": "tables/rates/rates_v014/challenger_coverage.csv",
+      "sha256": "f54193e080c25fda5cd34c0523ca27f5a8bfc316598211968fa5a181cc9cb521"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v014/affine_calibration_audit.csv",
+      "published": "tables/rates/rates_v014/affine_calibration_audit.csv",
+      "sha256": "8fe843233b9cca9db03fc99ca394b3d12620bb0307c59026b247bf63957b2a69"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v014/bond_rppca_premia.csv",
+      "published": "tables/rates/rates_v014/bond_rppca_premia.csv",
+      "sha256": "7052472a75b7628fb2ad96e87457ae741447339694e5cf6513b4b8f7e194ea29"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v014/bond_rppca_pricing_scores.csv",
+      "published": "tables/rates/rates_v014/bond_rppca_pricing_scores.csv",
+      "sha256": "3aea115ea2028c4f4ce00770bae91cbe72d6b6ddfef53408e701c6ba1fc58d7c"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/rates_v09_common_sample/rates_v09_manifest.json",
+      "published": "tables/rates/rates_v09/rates_v09_common_sample/rates_v09_manifest.json",
+      "sha256": "8572e784d7e8abd6e3b4c6d0510e0ed6c673a4ceee5aeb5be33ca982547768c8"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/rates_v09_common_sample/rates_v09_common_samples.csv",
+      "published": "tables/rates/rates_v09/rates_v09_common_sample/rates_v09_common_samples.csv",
+      "sha256": "7d4d30eadf5441721c14aaf812c4db3f5e2196ebcec77411835fa71b0d3ac16f"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/rates_v09_common_sample/rates_v09_predictive.csv",
+      "published": "tables/rates/rates_v09/rates_v09_common_sample/rates_v09_predictive.csv",
+      "sha256": "6015273eda6c873c0e1030ca23c1910dfab6ea0a374e9f28c300a35ab74b13d2"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/rates_v09_common_sample/rates_v09_predictive_by_factor.csv",
+      "published": "tables/rates/rates_v09/rates_v09_common_sample/rates_v09_predictive_by_factor.csv",
+      "sha256": "ace4246cd92ff7fa9659b6b6ac38b8c542c8207b48d32db0c211599449fd9d1d"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/rates_v09_common_sample/rates_v09_rotation.csv",
+      "published": "tables/rates/rates_v09/rates_v09_common_sample/rates_v09_rotation.csv",
+      "sha256": "4aa50ffd9d58eda77fc65eeaa0abd49cd00962ef3bed2988f9aac8f2011e396a"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/rates_v09_common_sample/rates_v09_rotation_spreads.csv",
+      "published": "tables/rates/rates_v09/rates_v09_common_sample/rates_v09_rotation_spreads.csv",
+      "sha256": "41e01607af11acf8a2fa755c9ae6395e0b7641c7f65d79cfa26d1578a9958b23"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/rates_v09_common_sample/rates_v09_signal_execution.csv",
+      "published": "tables/rates/rates_v09/rates_v09_common_sample/rates_v09_signal_execution.csv",
+      "sha256": "f99ac97619338957db82e3a69df2864303dca60159854c0519d8139f924598a5"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/rates_v09_common_sample/rates_v09_cp_first_stage.csv",
+      "published": "tables/rates/rates_v09/rates_v09_common_sample/rates_v09_cp_first_stage.csv",
+      "sha256": "d2f416d98191b7fbc7d777fb1122df1073272959ea3153025aeed1e852739497"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/empirical_bond_premia/rates_v08_predictive_diagnostics.csv",
+      "published": "tables/rates/rates_v09/empirical_bond_premia/rates_v08_predictive_diagnostics.csv",
+      "sha256": "ae64baee14eb08c290222731cb7999609733b09ac4c639a91caa38c964d39222"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/empirical_bond_premia/rates_v08_cost_sensitivity.csv",
+      "published": "tables/rates/rates_v09/empirical_bond_premia/rates_v08_cost_sensitivity.csv",
+      "sha256": "62cb8ddc182fd51ac904001eff4713ddcdfec28828686ce787caaff79d658a19"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/empirical_bond_premia/rates_v08_conditional_value_add.csv",
+      "published": "tables/rates/rates_v09/empirical_bond_premia/rates_v08_conditional_value_add.csv",
+      "sha256": "a2f67cde3dc074f7a10bd1ddc5553b7c3edfaa6e869105a39b4f8715ee2a5bef"
+    },
+    {
+      "archive": "rates",
+      "member": "rates_v09/empirical_bond_premia/rates_v08_fb_12m_diagnostics.csv",
+      "published": "tables/rates/rates_v09/empirical_bond_premia/rates_v08_fb_12m_diagnostics.csv",
+      "sha256": "7359f7abb002df0e05311bd21567e93d2405c12a1330c61a55262bd7c2e09f62"
+    }
+  ]
+}
