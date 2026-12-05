@@ -18,6 +18,6 @@ The included [executed v0.2.5 notebook](../results/evidence/rates_v025_executed.
 
 ## Reproduction and dependencies
 
-Use `notebooks/02_rates_bond_premia.ipynb`. For the historical five-family protocol, `scripts/run_rates_v025.py` calls the retained estimator; note that historical vendor snapshots may differ and newer source fixes can affect results. Local inputs can replace network calls: Kim–Wright Board CSV, FEDFUNDS CSV, and original combined FRED macro CSV/ZIP. No point-in-time release vintages are provided. A completed v0.9 real-data run is a next research gate.
+Use `notebooks/02_rates_bond_premia.ipynb`. For the historical five-family protocol, `scripts/run_rates_v025.py` calls the retained estimator; note that historical vendor snapshots may differ and newer source fixes can affect results. Local inputs can replace network calls: Kim–Wright Board CSV, FEDFUNDS CSV, and original combined FRED macro CSV/ZIP. No point-in-time release vintages are provided. The v0.9 real-data run is now archived in [v0.14 empirical evidence](../results/v014/README.md).
 
 References: [Fama & Bliss (1987), The Information in Long-Maturity Forward Rates](https://www.jstor.org/stable/1814539); [Cochrane & Piazzesi (2005), Bond Risk Premia](https://www.aeaweb.org/articles?id=10.1257/0002828053828581); [Federal Reserve yield curve models](https://www.federalreserve.gov/data/yield-curve-models.htm).

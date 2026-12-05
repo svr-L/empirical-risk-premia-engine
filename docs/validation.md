@@ -1,3 +1,5 @@
+> Historical v0.13 packaging record. Current validation: [v0.14](validation-v014.md) and [publication audit](publication-audit-v014.md).
+
 # Public release validation — ERP v0.13.0
 
 This is a repository organization/documentation release, not a new estimator or a new market-data experiment. The Python source files are unchanged from the supplied ERP v0.13 archive. The three runnable notebooks use the checked-out package instead of separate embedded versions; their analytical cells are retained. Historical executed notebooks are separate evidence, with transient Colab UI metadata removed. No new license has been assigned.
