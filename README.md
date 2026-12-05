@@ -4,7 +4,7 @@
 
 A modular Python research framework for discovering systematic risks, estimating their prices and forecasting the returns of funded factor portfolios. The research separates realized factor attribution, pricing of expected returns, conditional forecast skill and economic value after trading costs. The eventual application is systematic allocation across risk premia, rather than a claim of established timing alpha.
 
-**v0.14.0 — empirical consolidation | 5 December 2026**  
+**v0.14.0**  
 [Detailed empirical results](results/v014/README.md) · [Model specifications](docs/consolidation-v014.md) · [Evidence and provenance](results/README.md) · [Technical validation](docs/validation-v014.md)
 
 ## Selected findings
